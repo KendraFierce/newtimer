@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futuristic Timer (60 Minutes)</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0a0a0a;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Orbitron", Arial, sans-serif;
+    }
+
+    #timer {
+      font-size: 15vw;
+      font-weight: 900;
+      color: #0ff;
+      letter-spacing: 0.1em;
+      text-align: center;
+      text-shadow: 
+        0 0 15px #0ff,
+        0 0 40px #0ff,
+        0 0 80px #0ff;
+      animation: float 4s ease-in-out infinite, pulse 2s infinite alternate;
+      cursor: default;
+      user-select: none;
+      pointer-events: none;
+      transition: all 0.3s ease-in-out;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-15px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      from { text-shadow: 0 0 15px #0ff, 0 0 40px #0ff, 0 0 80px #0ff; }
+      to   { text-shadow: 0 0 40px #ff00ff, 0 0 80px #ff00ff, 0 0 160px #ff00ff; }
+    }
+
+    .finished {
+      color: #ff0;
+      animation: float 1.5s ease-in-out infinite, pulseEnd 0.5s ease-in-out infinite alternate;
+      pointer-events: auto;
+      cursor: pointer;
+      border: 5px solid #ff0;
+      border-radius: 20px;
+      padding: 20px;
+      background: rgba(255, 255, 0, 0.1);
+    }
+
+    @keyframes pulseEnd {
+      0%   { text-shadow: 0 0 30px #ff0, 0 0 60px #ff0, 0 0 120px #ff0; }
+      50%  { text-shadow: 0 0 60px #f00, 0 0 120px #ff0, 0 0 200px #ff0; transform: scale(1.1); }
+      100% { text-shadow: 0 0 30px #ff0, 0 0 60px #ff0, 0 0 120px #ff0; transform: scale(1.0); }
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+  </style>
+</head>
+<body>
+  <div id="timer">01:00:00</div>
+
+  <audio id="endSound" src="https://www.soundjay.com/buttons/sounds/beep-07.mp3" preload="auto"></audio>
+
+  <script>
+    let time = 60 * 60; // 60 minutes = 1 hour
+    const timerEl = document.getElementById("timer");
+    const sound = document.getElementById("endSound");
+
+    function formatTwo(n){ return String(n).padStart(2,'0'); }
+
+    function tick() {
+      let h = Math.floor(time / 3600);
+      let m = Math.floor((time % 3600) / 60);
+      let s = time % 60;
+      timerEl.textContent = `${formatTwo(h)}:${formatTwo(m)}:${formatTwo(s)}`;
+
+      if (time > 0) {
+        time--;
+      } else {
+        clearInterval(intervalId);
+        timerEl.classList.add('finished');
+        sound.play();
+
+        timerEl.addEventListener('click', () => {
+          alert("⏳ 1 hour complete!");
+        });
+      }
+    }
+
+    tick();
+    const intervalId = setInterval(tick, 1000);
+  </script>
+</body>
+</html>
